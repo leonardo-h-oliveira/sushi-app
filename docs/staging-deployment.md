@@ -1,65 +1,48 @@
-# Publicação do ambiente de staging
+# Staging Deployment
 
-O staging é uma cópia de teste do sistema. Ele deve ser validado antes de
-qualquer publicação para clientes.
+Staging is a test environment. Validate it before releasing the application to customers.
 
-## 1. Banco PostgreSQL no Neon
+## 1. PostgreSQL on Neon
 
-1. Crie uma conta gratuita no Neon e um projeto chamado `sushi-staging`.
-2. Escolha uma região próxima do backend, preferencialmente AWS US East
-   (Ohio), quando essa opção estiver disponível.
-3. Na tela **Connect**, copie a connection string do PostgreSQL. Use a URL com
-   SSL e mantenha-a em segredo.
-4. Não salve a URL em arquivos do projeto, mensagens públicas ou commits.
+1. Create a Neon account and a project named `sushi-staging`.
+2. Select a region near the backend, such as AWS US East (Ohio) when available.
+3. On the **Connect** screen, copy the PostgreSQL connection string. Use the URL with SSL and keep it private.
+4. Do not add the connection string to project files, public messages, or commits.
 
-O Neon é utilizado somente como PostgreSQL. A aplicação continua responsável
-por autenticação, regras de negócio e API.
+Neon provides PostgreSQL only. The application handles authentication, business rules, and the API.
 
-## 2. Backend no Render
+## 2. Backend on Render
 
-1. No Render, crie um Blueprint usando este repositório e o arquivo
-   `render.yaml`.
-2. Revise o recurso antes de confirmar. O Blueprint propõe somente um serviço
-   web no plano gratuito.
-3. Preencha as variáveis solicitadas:
-   - `DATABASE_URL`: connection string copiada do Neon;
-   - `ADMIN_USERNAME`: usuário exclusivo da equipe;
-   - `ADMIN_PASSWORD`: senha longa e exclusiva;
-   - `CORS_ORIGINS`: endereço HTTPS do frontend na Vercel.
-4. Aguarde a implantação e confira `https://<api>.onrender.com/health`.
+1. Create a Render Blueprint from this repository and `render.yaml`.
+2. Review the proposed resources before confirming. The Blueprint defines one web service on the free plan.
+3. Set the requested environment variables. Use the Neon connection string for `DATABASE_URL` and the frontend's HTTPS origin for `CORS_ORIGINS`. The Blueprint may also prompt for `ADMIN_USERNAME` and `ADMIN_PASSWORD`; these values do not provision a deployed staff account.
+4. Wait for deployment and check `https://<api>.onrender.com/health`.
+5. Follow the [staff account guide](admin-security.md#production-account-setup) to provision a staging account after migrations are applied.
 
-As migrações do Alembic são executadas automaticamente antes de cada início da
-API. O Render executa o seed idempotente automaticamente como hook da primeira
-implantação do serviço; publicações seguintes não sobrescrevem o cardápio
-administrado pelo restaurante.
+The start command runs Alembic migrations before starting the API. Render runs the catalog seed as the initial deployment hook. Subsequent deployments do not run that hook again. Do not rerun the seed on an edited catalog unless you intend to restore values from the seed data.
 
-> Os planos gratuitos são adequados somente para staging. Antes do uso real,
-> defina hospedagem comercial e uma política de backup testada.
+> The free plans are for staging. Before accepting real orders, choose production hosting and verify the backup and restore procedure.
 
-## 3. Frontend na Vercel
+## 3. Frontend on Vercel
 
-1. Importe o mesmo repositório na Vercel.
-2. Defina `frontend` como **Root Directory**.
-3. Cadastre estas variáveis no ambiente Preview:
+1. Import the same repository into Vercel.
+2. Set the **Root Directory** to `frontend`.
+3. Set these variables in the Preview environment:
    - `API_URL=https://<api>.onrender.com`
    - `NEXT_PUBLIC_API_URL=https://<api>.onrender.com`
-4. Faça o deploy e copie o endereço HTTPS gerado.
-5. Volte ao Render e defina `CORS_ORIGINS` com esse endereço, sem barra final.
+4. Deploy and copy the generated HTTPS URL.
+5. Set `CORS_ORIGINS` in Render to that URL without a trailing slash.
 
-`API_URL` é usada durante a renderização no servidor. `NEXT_PUBLIC_API_URL` é
-exposta ao navegador e permite que carrinho, checkout e painel conversem com a
-API.
+Server-side rendering uses `API_URL`. The browser uses `NEXT_PUBLIC_API_URL` for cart, checkout, and dashboard requests.
 
-## 4. Validação
+## 4. Validation
 
-Execute todos os itens de `docs/release-checklist.md`. Registre como evidência:
+Follow the [release checklist](release-checklist.md). Keep a record of:
 
-- URL do frontend e da API;
-- commit implantado;
-- resultado da CI;
-- celular ou simulador utilizado;
-- problemas encontrados e decisão tomada.
+- Frontend and API URLs
+- Deployed commit
+- CI result
+- Phone or emulator used
+- Issues found and how they were handled
 
-Não promova o ambiente para produção nem crie `v0.1.0` enquanto os itens
-obrigatórios do checklist estiverem pendentes.
-
+Do not promote staging to production or create `v0.1.0` while mandatory checklist items are still open.

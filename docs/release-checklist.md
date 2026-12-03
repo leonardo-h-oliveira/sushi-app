@@ -1,81 +1,76 @@
-# Checklist de lançamento do MVP
+# MVP Release Checklist
 
-Este checklist define quando o Sushi App pode ser chamado de MVP concluído. Cada item deve possuir uma evidência verificável, como uma execução de CI, um link do ambiente publicado ou o registro de um teste.
+This checklist defines when Sushi App can be considered a complete MVP. Each item must have verifiable evidence, such as a CI run, a deployment link, or a test record.
 
-## Evidências registradas em 28 de outubro de 2026
+## Evidence recorded on October 28, 2026
 
-Os itens abaixo comprovam entregas e testes; os itens operacionais seguintes
-continuam exigindo aceite no ambiente real. O controle atualizado da release é a
-[issue #14](https://github.com/leonardo-h-oliveira/sushi-app/issues/14).
+The items below document features and tests. The remaining operational checks require acceptance in the actual deployment environment. See [issue #14](https://github.com/leonardo-h-oliveira/sushi-app/issues/14) for current release tracking.
 
-- [x] PR #56 integrada após corrigir e aprovar o teste de entrega.
-- [x] PR #57 integrada com confirmação de total e carregamento seguro de configurações.
-- [x] PR #58 integrada com bairros, horários, exceções, PIX e liberação operacional.
-- [x] PR #59 integrada com contas administrativas persistentes e revogação de sessões.
-- [x] PR #60 integrada com testes em 320/390 px, teclado, acessibilidade e PostgreSQL.
-- [x] PR #61 integrada com troco estruturado e validado.
-- [x] Migrações, seed, pedido, painel, acompanhamento e restauração em PostgreSQL isolado passaram na CI da PR #60: execução `40764970252`.
-- [x] Testes de pagamento e PostgreSQL passaram na CI da PR #61: execução `40765359341`.
-- [ ] Aprovar os valores comerciais, cardápio e informações do restaurante.
-- [ ] Definir contas, planos, domínio, limite de custo e responsáveis pela produção.
-- [ ] Provisionar a conta administrativa no ambiente escolhido e conferir cookies nos navegadores reais.
-- [ ] Conferir backup automático, monitoramento e restauração do banco do provedor.
-- [ ] Registrar aceite final da operação antes de abrir a loja e criar `v0.1.0`.
+- [x] PR #56 merged after the delivery test was fixed and passed.
+- [x] PR #57 merged with order total confirmation and safe loading of store settings.
+- [x] PR #58 merged with delivery areas, opening hours, exceptions, Pix, and operational approval controls.
+- [x] PR #59 merged with persistent staff accounts and revocable sessions.
+- [x] PR #60 merged with tests at 320 and 390 pixels, keyboard and accessibility checks, and PostgreSQL coverage.
+- [x] PR #61 merged with structured, validated cash change amounts.
+- [x] Migrations, seeding, ordering, the staff dashboard, tracking, and restore passed against an isolated PostgreSQL database in PR #60 CI run `40764970252`.
+- [x] Payment and PostgreSQL tests passed in PR #61 CI run `40765359341`.
+- [ ] Approve pricing, the menu, and restaurant information.
+- [ ] Decide on production accounts, hosting plans, domain, cost limits, and owners.
+- [ ] Provision a staff account in the selected environment and verify cookies in the actual browsers.
+- [ ] Verify automated backups, monitoring, and provider database restore.
+- [ ] Record final operational acceptance before opening the store and tagging `v0.1.0`.
 
-Staging foi consultado por leitura em 28/10: frontend e API responderam HTTP 200,
-o catálogo retornou 124 produtos e a liberação operacional permaneceu desmarcada,
-com pedidos fechados. Isso não substitui o aceite final da produção.
+Read-only checks on October 28 returned HTTP 200 for the frontend and API. The catalog returned 124 products. Operational approval was still disabled, and the store was closed for orders. These checks do not replace final production acceptance.
 
-Procedimentos e informações pendentes: [produção e recuperação](production-acceptance.md)
-e [revisão das informações ao cliente](customer-information-review.md).
+See the [production and recovery guide](production-acceptance.md) and the [customer information review](customer-information-review.md) for the remaining procedures and decisions.
 
-## Código e revisão
+## Code and review
 
-- [ ] As branches de funcionalidade foram integradas por Pull Request.
-- [ ] A CI do último commit da `main` foi aprovada.
-- [ ] Não há mudanças locais ou branches obrigatórias fora da `main`.
-- [ ] O README descreve o estado real da versão.
+- [ ] Feature branches have been merged through pull requests.
+- [ ] CI passed on the latest commit on `main`.
+- [ ] No local changes or required changes remain outside `main`.
+- [ ] The README accurately describes the release status.
 
-## Segurança e privacidade
+## Security and privacy
 
-- [ ] `.env`, credenciais e bancos locais não estão versionados.
-- [ ] As credenciais de produção são diferentes dos valores de exemplo.
-- [ ] Rotas administrativas rejeitam usuários sem autenticação.
-- [ ] A consulta pública de pedido não expõe telefone ou endereço.
-- [ ] CORS permite somente os endereços utilizados em produção.
+- [ ] No `.env` files, credentials, or local databases are committed.
+- [ ] Production credentials differ from example values.
+- [ ] Administrative routes reject unauthenticated requests.
+- [ ] Public order tracking does not expose phone numbers or addresses.
+- [ ] CORS allows only the origins used in production.
 
-## Critérios de aceite do MVP
+## MVP acceptance criteria
 
-- [ ] O cliente abre o cardápio em um celular.
-- [ ] O cliente seleciona produto, variação, adicional, quantidade e observação.
-- [ ] O carrinho permite alterar quantidade e remover item.
-- [ ] Entrega calcula a taxa e exige endereço.
-- [ ] Retirada não exige endereço nem cobra taxa.
-- [ ] PIX, cartão na entrega e dinheiro podem ser selecionados.
-- [ ] O pedido é criado e recebe um número.
-- [ ] O pedido aparece no painel do restaurante com todos os dados operacionais.
-- [ ] O restaurante percorre os estados até concluir o pedido.
-- [ ] O cliente visualiza o novo status na página de acompanhamento.
-- [ ] Produtos, preços, imagens, categorias e disponibilidade podem ser administrados.
-- [ ] O estabelecimento pode abrir/fechar pedidos e configurar entrega, retirada, taxa, pedido mínimo e pagamentos.
+- [ ] A customer can open the menu on a phone.
+- [ ] A customer can choose a product, variant, add-on, quantity, and notes.
+- [ ] The cart supports quantity changes and item removal.
+- [ ] Delivery calculates its fee and requires an address.
+- [ ] Pickup does not require an address or incur a delivery fee.
+- [ ] Customers can select Pix, card on delivery, or cash.
+- [ ] An order is created and assigned a number.
+- [ ] The order appears on the restaurant dashboard with all operational information.
+- [ ] Restaurant staff can move the order through its statuses to completion.
+- [ ] The customer can see status changes on the tracking page.
+- [ ] Staff can manage products, prices, images, categories, and availability.
+- [ ] Staff can enable or disable incoming orders and configure delivery, pickup, fees, minimum order amount, and payment methods.
 
-## Qualidade
+## Quality
 
-- [ ] Testes de backend, frontend, lint e build passam localmente e na CI.
-- [ ] Um teste ponta a ponta cobre o fluxo principal.
-- [ ] Estados de carregamento, vazio e erro foram conferidos.
-- [ ] O layout foi testado em Android e iPhone, ou em equivalentes simulados.
-- [ ] A instalação como PWA foi conferida em produção.
-- [ ] Não há erros relevantes no console do navegador.
+- [ ] Backend tests, frontend tests, linting, and the build pass locally and in CI.
+- [ ] An end-to-end test covers the main order flow.
+- [ ] Loading, empty, and error states have been checked.
+- [ ] The layout has been tested on Android and iPhone or using equivalent emulation.
+- [ ] PWA installation has been checked in production.
+- [ ] The browser console shows no relevant errors.
 
-## Publicação
+## Deployment
 
-- [ ] Banco PostgreSQL e migrações foram configurados no ambiente de staging.
-- [ ] Frontend e backend de staging estão conectados por HTTPS.
-- [ ] O fluxo completo foi aprovado em staging.
-- [ ] Foi definida uma rotina de backup do banco.
-- [ ] A versão `v0.1.0` foi criada somente após a aprovação dos itens obrigatórios.
+- [ ] PostgreSQL and migrations are configured in staging.
+- [ ] The staging frontend and backend communicate over HTTPS.
+- [ ] The full workflow passed in staging.
+- [ ] A database backup schedule is in place.
+- [ ] The `v0.1.0` tag was created only after all required items were approved.
 
-## Evidência final
+## Final evidence
 
-Registrar na release: commit publicado, endereço da aplicação, resultado da CI, dispositivos testados, data da validação e problemas conhecidos aceitos.
+Record the deployed commit, application URL, CI result, tested devices, validation date, and accepted known issues in the release notes.
